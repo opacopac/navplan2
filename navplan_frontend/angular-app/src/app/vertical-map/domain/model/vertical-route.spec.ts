@@ -105,11 +105,9 @@ describe('VerticalRoute', () => {
         expect(leg1.steps[0].minTerrainClearanceAlt.ft).toBe(1000); // 0nm from airport -> +0ft
         expect(leg1.steps[1].minTerrainClearanceAlt.ft).toBe(1600); // 5nm from airport -> +500ft
         expect(leg1.steps[2].minTerrainClearanceAlt.ft).toBe(2200); // 10nm from airport -> +1000ft
-        expect(leg1.minTerrainClearanceAlt.ft).toBe(2200);
 
         // leg 2 (not adjacent to an airport): always 1000ft clearance
         const leg2 = route1.legs[1];
-        expect(leg2.minTerrainClearanceAlt.ft).toBe(2400);
         expect(leg2.steps[0].minTerrainClearanceAlt.ft).toBe(2200);
         expect(leg2.steps[1].minTerrainClearanceAlt.ft).toBe(2300);
         expect(leg2.steps[2].minTerrainClearanceAlt.ft).toBe(2400);
@@ -119,7 +117,6 @@ describe('VerticalRoute', () => {
         expect(leg3.steps[0].minTerrainClearanceAlt.ft).toBe(2400); // 10nm from airport -> +1000ft
         expect(leg3.steps[1].minTerrainClearanceAlt.ft).toBe(1700); // 5nm from airport -> +500ft
         expect(leg3.steps[2].minTerrainClearanceAlt.ft).toBe(1100); // 0nm from airport -> +0ft
-        expect(leg3.minTerrainClearanceAlt.ft).toBe(2400);
     });
 
 

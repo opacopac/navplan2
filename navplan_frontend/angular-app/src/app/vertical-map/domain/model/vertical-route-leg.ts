@@ -11,7 +11,6 @@ import {VerticalRoute} from "./vertical-route";
 export class VerticalRouteLeg {
     public readonly startAlt = new AltitudeMetadata();
     public readonly endAlt = new AltitudeMetadata();
-    public minTerrainClearanceAlt: Length; // TODO: get rid of this?
     public warning: string = null;
 
 
@@ -58,8 +57,6 @@ export class VerticalRouteLeg {
                 maxLegElevation = step.minTerrainClearanceAlt;
             }
         }
-
-        this.minTerrainClearanceAlt = maxLegElevation;
     }
 
 
