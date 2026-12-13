@@ -68,7 +68,7 @@ export class FlightRouteSvg {
                 .build()
             );
 
-            /*const startXy1 = imgDim.calcXy(step.stepDist, step.altMetaData.perfEnv.minAlt);
+            const startXy1 = imgDim.calcXy(step.stepDist, step.altMetaData.perfEnv.minAlt);
             const endXy1 = imgDim.calcXy(nextStep.stepDist, nextStep.altMetaData.perfEnv.minAlt);
             svg.appendChild(SvgLineBuilder.builder()
                 .setStartXy(startXy1)
@@ -116,7 +116,7 @@ export class FlightRouteSvg {
                 .setStrokeStyle('rgba(0, 255, 255, 1.0)', 2)
                 .setShapeRenderingCrispEdges()
                 .build()
-            );*/
+            );
         }
     }
 

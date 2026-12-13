@@ -9,6 +9,7 @@ import {ForecastSelection} from '../../../meteo-forecast/domain/model/forecast-s
 import {Length} from '../../../geo-physics/domain/model/quantities/length';
 import {MockAircraftBr23} from '../../../aircraft/domain/mock/mock-aircraft-br23';
 import {VerticalRoute} from "../model/vertical-route";
+import {Aircraft} from "../../../aircraft/domain/model/aircraft";
 
 
 @Injectable()
@@ -19,8 +20,10 @@ export class VerticalMapService implements IVerticalMapService {
     }
 
 
-    public readVerticalMap(flightroute: Flightroute, fcSelection: ForecastSelection): Observable<VerticalMap> {
-        const aircraft = MockAircraftBr23.create(); // TODO pass aircraft as parameter
+    public readVerticalMap(flightroute: Flightroute, aircraft: Aircraft, fcSelection: ForecastSelection): Observable<VerticalMap> {
+        // TODO
+        aircraft = MockAircraftBr23.create();
+
         return this.restService.readVerticalMap(
             flightroute.waypoints.map(wp => wp.position.toArray()),
             fcSelection

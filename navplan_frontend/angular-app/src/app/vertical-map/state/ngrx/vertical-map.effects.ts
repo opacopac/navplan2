@@ -14,12 +14,15 @@ import {MeteoForecastState} from '../../../meteo-forecast/state/model/meteo-fore
 import {getMeteoForecastState} from '../../../meteo-forecast/state/ngrx/meteo-forecast.selectors';
 import {ForecastSelection} from '../../../meteo-forecast/domain/model/forecast-selection';
 import {MeteoForecastStatus} from '../../../meteo-forecast/domain/model/meteo-forecast-status';
+import {Aircraft} from "../../../aircraft/domain/model/aircraft";
+import {getAircraftState, getCurrentAircraft} from "../../../aircraft/state/ngrx/aircraft.selectors";
 
 
 @Injectable()
 export class VerticalMapEffects {
     private readonly vmState$: Observable<VerticalMapState> = this.appStore.pipe(select(getVerticalMapState));
     private readonly flightroute$: Observable<Flightroute> = this.appStore.pipe(select(getFlightroute));
+    private readonly aircraft$: Observable<Aircraft> = this.appStore.pipe(select(getCurrentAircraft));
     private readonly meteoForecaststate$: Observable<MeteoForecastState> = this.appStore.pipe(select(getMeteoForecastState));
     private readonly forecastSelection$: Observable<ForecastSelection> = this.meteoForecaststate$.pipe(
         map(state => VerticalMapEffects.convertForecastSelection(state)),
@@ -60,8 +63,8 @@ export class VerticalMapEffects {
 
     readVerticalMapAction$ = createEffect(() => this.actions$.pipe(
         ofType(VerticalMapActions.read),
-        withLatestFrom(this.flightroute$, this.forecastSelection$),
-        switchMap(([action, flightroute, fcSelection]) => this.vmService.readVerticalMap(flightroute, fcSelection).pipe(
+        withLatestFrom(this.flightroute$, this.aircraft$, this.forecastSelection$),
+        switchMap(([action, flightroute, aircraft, fcSelection]) => this.vmService.readVerticalMap(flightroute, aircraft, fcSelection).pipe(
             map(verticalMap => VerticalMapActions.readSuccess({verticalMap: verticalMap})),
             catchError(error => of(VerticalMapActions.readError({
                 message: 'Error loading vertical map', error: error
@@ -72,9 +75,9 @@ export class VerticalMapEffects {
 
     updateVerticalMapAction$ = createEffect(() => this.actions$.pipe(
         ofType(VerticalMapActions.update),
-        withLatestFrom(this.flightroute$, this.vmState$, this.forecastSelection$),
-        filter(([action, flightroute, vmState]) => vmState.buttonStatus !== VerticalMapButtonStatus.OFF),
-        switchMap(([action, flightroute, vmState, fcSelection]) => this.vmService.readVerticalMap(flightroute, fcSelection).pipe(
+        withLatestFrom(this.flightroute$, this.aircraft$, this.vmState$, this.forecastSelection$),
+        filter(([action, flightroute, aircraft, vmState]) => vmState.buttonStatus !== VerticalMapButtonStatus.OFF),
+        switchMap(([action, flightroute, aircraft, vmState, fcSelection]) => this.vmService.readVerticalMap(flightroute, aircraft, fcSelection).pipe(
             map(verticalMap => VerticalMapActions.readSuccess({verticalMap: verticalMap})),
             catchError(error => of(VerticalMapActions.readError({
                 message: 'Error loading vertical map', error: error

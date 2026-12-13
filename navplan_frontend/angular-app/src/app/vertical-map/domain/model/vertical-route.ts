@@ -296,14 +296,14 @@ export class VerticalRoute {
         stepIdx: number
     } {
         var highestPtIdx = { legIdx: 0, stepIdx: 0 };
-        var highestPtAlt = this.legs[0].steps[0].altMetaData.perfEnvSteep.maxAlt;
+        var highestPtAlt = this.legs[0].steps[0].altMetaData.perfEnv.maxAlt;
 
         for (let i = 0; i < this.legs.length; i++) {
             const leg = this.legs[i];
             for (let j = 0; j < leg.steps.length; j++) {
                 const step = leg.steps[j];
-                const stepPerfEnvSteepMaxAlt = step.altMetaData.perfEnvSteep.maxAlt
-                if (stepPerfEnvSteepMaxAlt.isGreaterThanOrEqual(this.cruiseAltitude)) {
+                const stepPerfEnvMaxAlt = step.altMetaData.perfEnv.maxAlt
+                if (stepPerfEnvMaxAlt.isGreaterThanOrEqual(this.cruiseAltitude)) {
                     return {
                         legIdx: i,
                         stepIdx: j
@@ -311,8 +311,8 @@ export class VerticalRoute {
                 }
 
                 // check & update highest point
-                if (stepPerfEnvSteepMaxAlt.isGreaterThan(highestPtAlt)) {
-                    highestPtAlt = stepPerfEnvSteepMaxAlt;
+                if (stepPerfEnvMaxAlt.isGreaterThan(highestPtAlt)) {
+                    highestPtAlt = stepPerfEnvMaxAlt;
                     highestPtIdx = { legIdx: i, stepIdx: j };
                 }
             }
