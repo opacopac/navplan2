@@ -1,4 +1,5 @@
 @startuml
+namespace aerodrome {
 class Airport {
   +id: int
   +name: String
@@ -114,4 +115,5 @@ Airport --> "type" AirportType
 AirportRunway --> "surface" AirportRunwayType
 AirportRunway --> "operations" AirportRunwayOperations
 AirportRadio --> "type" AirportRadioType
+}
 @enduml
