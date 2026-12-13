@@ -1,3 +1,13 @@
 {
-    "workbench.colorTheme": "Dark+"
+    "workbench.colorTheme": "Dark+",
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/*.unotation": true
+    },
+    "bigUML.hideUnotation": true
 }

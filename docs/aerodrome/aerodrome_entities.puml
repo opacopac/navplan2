@@ -105,13 +105,13 @@ enum AirportRadioType {
   AFIS
 }
 
-Airport "1" --> "0..*" AirportRunway : runways
-Airport "1" --> "0..*" AirportRadio : radios
-Airport "1" --> "0..*" AirportFeature : mapfeatures
-Airport "1" --> "0..*" Webcam : webcams
-Airport "1" --> "0..*" AirportChart : charts2
-Airport --> AirportType : type
-AirportRunway --> AirportRunwayType : surface
-AirportRunway --> AirportRunwayOperations : operations
-AirportRadio --> AirportRadioType : type
+Airport "1" --> "0..* runways" AirportRunway
+Airport "1" --> "0..* radios" AirportRadio
+Airport "1" --> "0..* mapfeatures" AirportFeature
+Airport "1" --> "0..* webcams" Webcam
+Airport "1" --> "0..* charts" AirportChart
+Airport --> "type" AirportType
+AirportRunway --> "surface" AirportRunwayType
+AirportRunway --> "operations" AirportRunwayOperations
+AirportRadio --> "type" AirportRadioType
 @enduml
