@@ -1,0 +1,117 @@
+@startuml
+class Airport {
+  +id: int
+  +name: String
+  +icao: String?
+  +country: String
+  +position: Position2d
+  +elevation: Altitude
+  +hasRadios(): bool
+  +hasRunways(): bool
+}
+class AirportRunway {
+  +name: String
+  +length: Length?
+  +width: Length?
+  +direction: int
+  +tora: Length?
+  +lda: Length?
+  +papi: bool?
+}
+class AirportRadio {
+  +category: String
+  +frequency: Frequency
+  +name: String?
+  +isPrimary: bool
+}
+class AirportFeature {
+  +type: String
+  +name: String
+  +position: Position2d?
+}
+class ShortAirport {
+  +id: int
+  +type: String
+  +icao: String?
+  +position: Position2d
+  +rwy1dir: int?
+  +rwy1sfc: String?
+  +featureTypes: String[]
+}
+class Webcam
+class AirportChart
+
+enum AirportType {
+  AF_MIL_CIVIL
+  GLIDING
+  AF_CIVIL
+  INTL_APT
+  HELI_MIL
+  AD_MIL
+  LIGHT_AIRCRAFT
+  HELI_CIVIL
+  AD_CLOSED
+  APT
+  AF_WATER
+  LDG_STRIP
+  AGRI_STRIP
+  ALTIPORT
+  HELI_HOSPITAL
+  HELI_MOUNTAIN
+  AF_MOUNTAIN
+}
+enum AirportRunwayType {
+  ASPH
+  CONC
+  GRASS
+  SAND
+  WATER
+  GRAVEL
+  EARTH
+  ICE
+  SNOW
+  UNKNOWN
+}
+enum AirportRunwayOperations {
+  ACTIVE
+  CLOSED
+  TEMPORARILY_CLOSED
+}
+enum AirportRadioType {
+  AIRMET
+  APPROACH
+  APRON
+  ARRIVAL
+  ATIS
+  AWOS
+  CENTER
+  CTAF
+  DELIVERY
+  DEPARTURE
+  FIS
+  GLIDING
+  GROUND
+  ILS
+  INFO
+  LIGHTS
+  MILITARY
+  MULTICOM
+  OTHER
+  RADAR
+  RADIO
+  TOWER
+  UNICOM
+  VOLMET
+  AFIS
+}
+
+Airport "1" --> "0..*" AirportRunway : runways
+Airport "1" --> "0..*" AirportRadio : radios
+Airport "1" --> "0..*" AirportFeature : mapfeatures
+Airport "1" --> "0..*" Webcam : webcams
+Airport "1" --> "0..*" AirportChart : charts2
+Airport --> AirportType : type
+AirportRunway --> AirportRunwayType : surface
+AirportRunway --> AirportRunwayOperations : operations
+AirportRadio --> AirportRadioType : type
+@enduml

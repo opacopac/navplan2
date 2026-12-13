@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "diagrams": {
+    "diagram-1": {
+      "positions": {
+        "Order": { "x": -59, "y": -571 },
+        "AirportRunway": { "x": 176, "y": 531.5 },
+        "RunwaySurface": { "x": 332, "y": -355 },
+        "ShortAirport": { "x": 1114.6614779824486, "y": 50 },
+        "AirportType": { "x": 176, "y": -53.49999999999999 },
+        "AirportRunwayOperations": { "x": -100, "y": 561 },
+        "AirportRunwayType": { "x": 176, "y": 838.5 },
+        "AirportRadioType": { "x": 441.6798252298938, "y": 838.5 },
+        "Airport": { "x": 696.0538575036147, "y": 50 },
+        "AirportRadio": { "x": 441.6798252298938, "y": 531.5 },
+        "AirportFeature": { "x": 696.0538575036147, "y": 531.5 },
+        "AirportChart": { "x": 949.404415389745, "y": 531.5 },
+        "Webcam": { "x": 1194.6340606934336, "y": 535 }
+      }
+    }
+  }
+}
