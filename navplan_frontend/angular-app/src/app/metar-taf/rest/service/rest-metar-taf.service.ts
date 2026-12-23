@@ -10,6 +10,7 @@ import {IRestMetarTafResponse} from '../model/i-rest-metar-taf-response';
 import {RestMetarTafConverter} from '../model/rest-metar-taf-converter';
 import {environment} from '../../../../environments/environment';
 import {IMetarTafRepoService} from '../../domain/service/i-metar-taf-repo.service';
+import {StringnumberHelper} from "../../../system/domain/service/stringnumber/stringnumber-helper";
 
 
 @Injectable()
@@ -19,7 +20,10 @@ export class RestMetarTafService implements IMetarTafRepoService {
 
 
     public load(extent: Extent2d): Observable<MetarTaf[]> {
-        const bbox = extent.minLat + ',' + extent.minLon + ',' + extent.maxLat + ',' + extent.maxLon;
+        const bbox = StringnumberHelper.roundToDigits(extent.minLat, 6) + ','
+            + StringnumberHelper.roundToDigits(extent.minLon, 6) + ','
+            + StringnumberHelper.roundToDigits(extent.maxLat, 6) + ','
+            + StringnumberHelper.roundToDigits(extent.maxLon, 6);
         const url = environment.metarTafBaseUrl + '?bbox=' + encodeURIComponent(bbox);
         return this.http.get<IRestMetarTafResponse>(url)
             .pipe(
