@@ -50,7 +50,7 @@
                         "production": {
                             "optimization": true,
                             "outputHashing": "all",
-                            "sourceMap": false,
+                            "sourceMap": { "scripts": true, "styles": false },
                             "namedChunks": false,
                             "aot": true,
                             "extractLicenses": true,
