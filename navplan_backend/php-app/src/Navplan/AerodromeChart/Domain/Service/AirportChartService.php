@@ -2,6 +2,7 @@
 
 namespace Navplan\AerodromeChart\Domain\Service;
 
+use finfo;
 use InvalidArgumentException;
 use Navplan\AerodromeChart\Domain\Command\IAirportChartCreateCommand;
 use Navplan\AerodromeChart\Domain\Command\IAirportChartDeleteCommand;
@@ -25,6 +26,10 @@ ini_set('memory_limit', '1024M');
 
 class AirportChartService implements IAirportChartService
 {
+    const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
+    const MAX_PDF_DPI = 600;
+    const MAX_PDF_PAGE = 98;
+
     public function __construct(
         private IAerodromeChartConfig $aerodromeChartConfig,
         private IFileService $fileService,
@@ -58,19 +63,34 @@ class AirportChartService implements IAirportChartService
     }
 
 
-    public function uploadAdChart(UploadedFileInfo $fileInfo, ?PdfParameters $pdfParameters): UploadedChartInfo
+    public function uploadAdChart(UploadedFileInfo $fileInfo, ?PdfParameters $pdfParameters, string $token): UploadedChartInfo
     {
+        $this->userService->getUserOrThrow($token);
+
         if ($fileInfo->errorCode !== UPLOAD_ERR_OK) {
             return UploadedChartInfo::createError($fileInfo->getErrorMessage());
         }
 
+        if ($fileInfo->sizeBytes > self::MAX_UPLOAD_BYTES) {
+            return UploadedChartInfo::createError("invalid file");
+        }
+
+        // never trust the client supplied content type, detect it from the file content
+        $realType = (new finfo(FILEINFO_MIME_TYPE))->file($fileInfo->tmpName);
+        $fileInfo->type = $realType === false ? "" : $realType;
+
         switch ($fileInfo->type) {
             case "image/png":
             case "image/jpeg":
-            case "image/jpg":
                 $img = $this->imageService->loadImage($fileInfo->tmpName);
                 break;
             case "application/pdf":
+                if ($pdfParameters === null
+                    || $pdfParameters->dpi < 1 || $pdfParameters->dpi > self::MAX_PDF_DPI
+                    || $pdfParameters->page < 0 || $pdfParameters->page > self::MAX_PDF_PAGE
+                ) {
+                    return UploadedChartInfo::createError("invalid pdf parameters");
+                }
                 $img = $this->imageService->loadPdf(
                     $fileInfo->tmpName,
                     $pdfParameters->dpi,
@@ -103,6 +123,11 @@ class AirportChartService implements IAirportChartService
     public function reprojectAndSaveAdChart(string $adIcao, ChartSaveParameters $saveParams, string $token): AirportChart
     {
         $userId = $this->userService->getUserOrThrow($token)->id;
+
+        // only accept the exact relative path produced by uploadAdChart (prevents injection / path traversal)
+        if (!preg_match('#^tmpdl_[a-z0-9]{20}/chart\.png$#', $saveParams->chartUrl)) {
+            throw new InvalidArgumentException("Invalid chart url");
+        }
 
         // calculate reprojection
         $projectionResult = $this->swissGridChartTransformerService->createChartProjektion(

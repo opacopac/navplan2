@@ -52,7 +52,7 @@ class AdChartController implements IRestController
                     case self::ARG_ACTION_UPLOAD:
                         $fileInfo = RestFileConverter::getUploadedFileInfo($this->httpService->getFileArgs(), self::ARG_FILE);
                         $pdfInfo = RestPdfParametersConverter::fromRest($this->httpService->getPostArgs());
-                        $chartInfo = $this->airportChartService->uploadAdChart($fileInfo, $pdfInfo);
+                        $chartInfo = $this->airportChartService->uploadAdChart($fileInfo, $pdfInfo, $token);
                         $response = RestUploadedChartInfoConverter::toRest($chartInfo);
                         break;
                     case self::ARG_ACTION_SAVE:

@@ -43,7 +43,9 @@ class SwissGridChartTransformerService implements ISwissGridChartTransformerServ
 
         $exe = "/var/www/html/tools/swissgrid_chart_transformer";
         $outputChart = $this->fileService->appendFilename($chartFile, "_output");
-        $command = "$exe $options --chart $chartFile --output $outputChart";
+        $command = escapeshellcmd($exe) . " $options"
+            . " --chart " . escapeshellarg($chartFile)
+            . " --output " . escapeshellarg($outputChart);
 
         $this->loggingService->debug("Executing Shell Command: $command");
         $this->procService->shell_exec($command);
@@ -84,7 +86,7 @@ class SwissGridChartTransformerService implements ISwissGridChartTransformerServ
             . $chartReg->pixelXy1->getIntY() . " "
             . $coord1->getE() . " "
             . $coord1->getN() . " "
-            . $chartReg->scale . " "
+            . (int)$chartReg->scale . " "
             . "200"; // TODO: DPI
     }
 
