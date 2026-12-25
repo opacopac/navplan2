@@ -50,7 +50,7 @@ class NavplanGpxBuilder
             for ($i = 0; $i < count($waypoints); $i++) {
                 $this->xml .= '' .
                     '  <wpt lat="' . $waypoints[$i]->position->latitude . '" lon="' . $waypoints[$i]->position->longitude . '">' . "\n" .
-                    '    <name>' . $waypoints[$i]->checkpoint . '</name>' . "\n" .
+                    '    <name>' . XmlHelper::escape($waypoints[$i]->checkpoint) . '</name>' . "\n" .
                     '    <type>' . $this->getWpType($waypoints[$i]) . '</type>' . "\n" .
                     '  </wpt>' . "\n";
             }
@@ -58,11 +58,11 @@ class NavplanGpxBuilder
             // route
             $this->xml .= '' .
                 '  <rte>' . "\n" .
-                '    <name>' . $flightroute->title . '</name>' . "\n";
+                '    <name>' . XmlHelper::escape($flightroute->title) . '</name>' . "\n";
 
             for ($i = 0; $i < count($waypoints); $i++) {
                 $this->xml .= '    <rtept lat="' . $waypoints[$i]->position->latitude . '" lon="' . $waypoints[$i]->position->longitude . '">' . "\n";
-                $this->xml .= '      <name>' . $waypoints[$i]->checkpoint . '</name>' . "\n";
+                $this->xml .= '      <name>' . XmlHelper::escape($waypoints[$i]->checkpoint) . '</name>' . "\n";
                 $this->xml .= '      <type>' . $this->getWpType($waypoints[$i]) . '</type>' . "\n";
                 $this->xml .= '    </rtept>' . "\n";
             }
@@ -79,7 +79,7 @@ class NavplanGpxBuilder
         if ($trackpoints && count($trackpoints) > 0) {
             $this->xml .= '' .
                 '  <trk>' . "\n" .
-                '    <name>' . $track->name . '</name>' . "\n" .
+                '    <name>' . XmlHelper::escape($track->name) . '</name>' . "\n" .
                 '    <trkseg>' . "\n";
 
             for ($i = 0; $i < count($trackpoints); $i++) {

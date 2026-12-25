@@ -56,6 +56,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 
 # Create log & temp directories and set permissions
 RUN mkdir -p /var/log/navplan/ /var/www/html/tmp/ && chmod -R 777 /var/log/navplan/ /var/www/html/tmp/
+COPY tmp/.htaccess /var/www/html/tmp/.htaccess
 
 # Create charts directory and set permissions
 RUN mkdir -p /var/www/html/charts/ && chmod -R 777 /var/www/html/charts/
