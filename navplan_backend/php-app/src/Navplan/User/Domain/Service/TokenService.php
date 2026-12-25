@@ -42,7 +42,14 @@ class TokenService implements ITokenService {
 
     public function validateToken(string $token): bool {
         try {
-            return Token::validate($token, $this->tokenCredentials->jwt_secret);
+            if (!Token::validate($token, $this->tokenCredentials->jwt_secret)
+                || !Token::validateExpiration($token)
+            ) {
+                return FALSE;
+            }
+
+            $payload = Token::getPayload($token);
+            return ($payload['iss'] ?? NULL) === $this->tokenCredentials->jwt_issuer;
         } catch(Exception $ex) {
             return FALSE;
         }
