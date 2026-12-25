@@ -35,7 +35,7 @@ class SendLostPwUc implements ISendLostPwUc {
         }
 
         // send pw recovery email
-        $token = $this->tokenService->createToken($request->email, false);
+        $token = $this->tokenService->createToken($request->email, false, ITokenService::PURPOSE_RESET_PW);
         $this->sendPwRecoveryEmail($request->email, $token);
 
         return new UserResponse(0, NULL, $request->email, '');

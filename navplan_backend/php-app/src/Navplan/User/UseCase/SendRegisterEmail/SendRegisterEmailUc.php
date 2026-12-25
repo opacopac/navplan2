@@ -36,7 +36,7 @@ class SendRegisterEmailUc implements ISendRegisterEmailUc
         }
 
         // send activation email
-        $token = $this->tokenService->createToken($request->email, false);
+        $token = $this->tokenService->createToken($request->email, false, ITokenService::PURPOSE_REGISTER);
         $this->sendActivationEmail($request->email, $token);
 
         return new UserResponse(0, NULL, $request->email, '');

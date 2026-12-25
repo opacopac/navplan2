@@ -29,7 +29,7 @@ class ResetPwUc implements IResetPwUc {
             return new UserResponse(-1, 'error: invalid password format');
         }
 
-        $email = $this->tokenService->getEmailFromToken($request->token);
+        $email = $this->tokenService->getEmailFromToken($request->token, ITokenService::PURPOSE_RESET_PW);
         if (!$email || !User::checkEmailFormat($email)) {
             return new UserResponse(-2, 'error: invalid token');
         }
