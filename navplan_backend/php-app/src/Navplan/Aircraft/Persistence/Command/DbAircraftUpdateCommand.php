@@ -14,6 +14,8 @@ use Navplan\Aircraft\Persistence\Model\DbTableAircraft;
 use Navplan\Aircraft\Persistence\Model\PerfDistTableType;
 use Navplan\System\Db\Domain\Service\IDbService;
 use Navplan\System\Db\MySql\DbHelper;
+use Navplan\System\DbQueryBuilder\Domain\Model\DbCondMulti;
+use Navplan\System\DbQueryBuilder\Domain\Model\DbCondSimple;
 
 
 readonly class DbAircraftUpdateCommand implements IAircraftUpdateCommand
@@ -33,6 +35,32 @@ readonly class DbAircraftUpdateCommand implements IAircraftUpdateCommand
 
     public
     function update(Aircraft $aircraft, int $userId): Aircraft
+    {
+        // child rows must only be touched for an aircraft owned by the user
+        $t = new DbTableAircraft();
+        $checkQuery = $this->dbService->getQueryBuilder()
+            ->selectAllFrom($t)
+            ->where(DbCondMulti::all(
+                DbCondSimple::equals($t->colId(), $aircraft->id),
+                DbCondSimple::equals($t->colIdUser(), $userId)
+            ))
+            ->build();
+        $this->dbService->execSingleResultQuery($checkQuery, false, "aircraft not found");
+
+        $this->dbService->beginTransaction();
+        try {
+            $this->updateAircraftAndChildren($aircraft, $userId);
+            $this->dbService->commitTransaction();
+        } catch (\Throwable $e) {
+            $this->dbService->rollbackTransaction();
+            throw $e;
+        }
+
+        return $aircraft;
+    }
+
+
+    private function updateAircraftAndChildren(Aircraft $aircraft, int $userId): void
     {
         // update aircraft
         $query = $this->getUpdateSql($aircraft, $userId);
@@ -60,8 +88,6 @@ readonly class DbAircraftUpdateCommand implements IAircraftUpdateCommand
         if ($aircraft->perfLandingDist50ft) {
             $this->distancePerformanceTableCreateCommand->create($aircraft->id, PerfDistTableType::LANDING_50FT, $aircraft->perfLandingDist50ft);
         }
-
-        return $aircraft;
     }
 
 

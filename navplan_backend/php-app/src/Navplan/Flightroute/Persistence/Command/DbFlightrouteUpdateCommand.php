@@ -9,6 +9,8 @@ use Navplan\Flightroute\Domain\Model\Flightroute;
 use Navplan\Flightroute\Persistence\Model\DbTableFlightroute;
 use Navplan\System\Db\Domain\Service\IDbService;
 use Navplan\System\Db\MySql\DbHelper;
+use Navplan\System\DbQueryBuilder\Domain\Model\DbCondMulti;
+use Navplan\System\DbQueryBuilder\Domain\Model\DbCondSimple;
 
 
 class DbFlightrouteUpdateCommand implements IFlightrouteUpdateCommand
@@ -24,15 +26,39 @@ class DbFlightrouteUpdateCommand implements IFlightrouteUpdateCommand
 
     public function update(Flightroute $flightroute, int $userId): Flightroute
     {
-        // update route
-        $query = $this->getUpdateSql($flightroute, $userId);
-        $this->dbService->execCUDQuery($query, "error updating flightroute");
+        // child rows must only be touched for a flightroute owned by the user
+        $this->assertOwner($flightroute->id, $userId);
 
-        // update waypoints
-        $this->deleteWaypointsCommand->deleteWaypoints($flightroute->id);
-        $this->addWaypointsCommand->createWaypointsAndAlternate($flightroute);
+        $this->dbService->beginTransaction();
+        try {
+            // update route
+            $query = $this->getUpdateSql($flightroute, $userId);
+            $this->dbService->execCUDQuery($query, "error updating flightroute");
+
+            // update waypoints
+            $this->deleteWaypointsCommand->deleteWaypoints($flightroute->id);
+            $this->addWaypointsCommand->createWaypointsAndAlternate($flightroute);
+
+            $this->dbService->commitTransaction();
+        } catch (\Throwable $e) {
+            $this->dbService->rollbackTransaction();
+            throw $e;
+        }
 
         return $flightroute;
+    }
+
+
+    private function assertOwner(int $flightrouteId, int $userId): void
+    {
+        $query = $this->dbService->getQueryBuilder()
+            ->selectAllFrom(DbTableFlightroute::TABLE_NAME)
+            ->where(DbCondMulti::all(
+                DbCondSimple::equals(DbTableFlightroute::COL_ID, $flightrouteId),
+                DbCondSimple::equals(DbTableFlightroute::COL_ID_USER, $userId)
+            ))
+            ->build();
+        $this->dbService->execSingleResultQuery($query, false, "flightroute not found");
     }
 
 
