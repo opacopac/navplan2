@@ -23,12 +23,6 @@ use Navplan\System\Domain\Service\ILoggingService;
 require_once __DIR__ . "/../../ConsoleBootstrap.php";
 
 
-global $diContainer;
-
-$parser = $diContainer->getNotamGeometryParser();
-$parser->go();
-
-
 class NotamGeometryParser implements INotamGeometryParser
 {
     const int PROCESS_CHUNK_SIZE = 1000;
@@ -474,3 +468,10 @@ class NotamGeometryParser implements INotamGeometryParser
         return $num;
     }
 }
+
+
+// must run after the class declaration: classes implementing an interface are not hoisted
+global $diContainer;
+
+$parser = $diContainer->getNotamGeometryParser();
+$parser->go();
