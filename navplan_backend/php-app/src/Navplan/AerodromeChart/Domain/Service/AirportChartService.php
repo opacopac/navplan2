@@ -165,10 +165,15 @@ class AirportChartService implements IAirportChartService
     {
         $user = $this->userService->getUserOrThrow($token);
         $adChart = $this->airportChartByIdQuery->read($id, $user->id);
-        $chartFile = $this->getChartFullPath($adChart->filename);
 
-        $this->fileService->delete($chartFile);
+        // the read query also returns public charts (user_id NULL), only the owner may delete
+        if ($adChart->userId !== $user->id) {
+            throw new InvalidArgumentException("chart not found");
+        }
+
+        // delete the db row first, so a failure never leaves a db entry without its file
         $this->airportChartDeleteCommand->delete($id, $user->id);
+        $this->fileService->delete($this->getChartFullPath(basename($adChart->filename)));
 
         return true; // TODO
     }
