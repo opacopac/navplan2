@@ -1,10 +1,17 @@
 import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
-import {provideHttpClient, withInterceptorsFromDi, withJsonpSupport, withXhr} from '@angular/common/http';
+import {
+    provideHttpClient,
+    withInterceptors,
+    withInterceptorsFromDi,
+    withJsonpSupport,
+    withXhr
+} from '@angular/common/http';
 import {StoreModule} from '@ngrx/store';
 import {EffectsModule} from '@ngrx/effects';
 import {StoreDevtoolsModule} from '@ngrx/store-devtools';
 import {environment} from '../environments/environment';
+import {csrfInterceptor} from './system/domain/service/http/csrf-interceptor';
 import {AppComponent} from './app.component';
 import {AppRoutingModule} from './app-routing.module';
 import {FlightMapViewModule} from './flight-map/view/flight-map-view.module';
@@ -21,7 +28,9 @@ import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from '@angular/material/form-field';
 import {AircraftViewModule} from './aircraft/view/aircraft-view.module';
 import {PlanViewModule} from './plan/view/plan-view.module';
 import {CommonViewModule} from './common/view/common-view.module';
-import {DownloadContainerComponent} from './exporter/view/ng-components/download-container/download-container.component';
+import {
+    DownloadContainerComponent
+} from './exporter/view/ng-components/download-container/download-container.component';
 import {MessageContainerComponent} from './message/view/ng-components/message-container/message-container.component';
 import {NavbarContainerComponent} from './navbar/view/ng-components/navbar-container/navbar-container.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
@@ -61,7 +70,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
         NavbarContainerComponent
     ],
     providers: [
-        provideHttpClient(withXhr(), withInterceptorsFromDi(), withJsonpSupport()),
+        provideHttpClient(withXhr(), withInterceptors([csrfInterceptor]), withInterceptorsFromDi(), withJsonpSupport()),
         {provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: {appearance: 'outline'}}
     ]
 })
