@@ -1,0 +1,118 @@
+@startuml
+namespace notam {
+  class Notam {
+    +id: int
+    +stateCode: String
+    +stateName: String
+    +notamId: String
+    +entity: String?
+    +status: String?
+    +qcode: String?
+    +area: String?
+    +subarea: String?
+    +condition: String?
+    +subject: String?
+    +modifier: String?
+    +message: String?
+    +startdate: String
+    +enddate: String
+    +all: String
+    +locationIcao: String
+    +locationName: String
+    +isIcaoFormat: bool
+    +created: String
+    +key: String
+    +type: String
+    +isAreaNotam(): bool
+  }
+  class NotamGeometry {
+    +shape: common.IGeometry2d
+    +bottomAltitude: common.Altitude?
+    +topAltitude: common.Altitude?
+  }
+  class NotamQCode {
+    +{static} getAreaText(qCode): String
+    +{static} getSubAreaText(qCode): String
+    +{static} getSubjectText(qCode): String
+    +{static} getStatusText(qCode): String
+  }
+  class RawNotam {
+    +id: int
+    +notamId: String
+    +country: String
+    +type: String
+    +icao: String
+    +notam: String
+  }
+  class RawNotamGeometry {
+    +circle: common.Circle2d?
+    +polygon: common.Ring2d?
+    +multipolygon: common.MultiRing2d?
+    +top: common.Altitude?
+    +bottom: common.Altitude?
+  }
+  class RawNotamExtent {
+    +type: String
+    +firPolygon: common.MultiRing2d?
+    +adPosition: common.Position2d?
+  }
+
+  class IcaoApiNotam {
+    +id: int
+    +entity: String?
+    +status: String?
+    +qcode: String?
+    +area: String?
+    +subarea: String?
+    +condition: String?
+    +subject: String?
+    +modifier: String?
+    +message: String?
+    +startdate: String
+    +enddate: String
+    +all: String
+    +location: String
+    +isICAO: bool
+    +created: String
+    +key: String
+    +type: String
+    +stateCode: String
+    +stateName: String
+    +getQcodeType(): String?
+  }
+  class IcaoApiNotamQLine {
+    +firCode: String
+    +notamCode: String
+    +traffic: String
+    +purpose: String
+    +scope: String
+    +lowerLimit: common.Altitude
+    +upperLimit: common.Altitude
+    +coordinates: common.Position2d
+    +radius: common.Length
+    +getCircle(): common.Circle2d
+  }
+  class FaaApiNotam {
+    +series: String?
+    +number: String?
+    +year: String?
+    +simpleText: String?
+    +selectionCode: String?
+    +affectedFIR: String?
+    +icaoLocation: String?
+    +location: String
+    +issued: String?
+    +effectiveStart: String
+    +effectiveEnd: String
+    +text: String?
+    +fullText: String?
+    +isIcao: bool
+    +getIdentifier(): String
+  }
+
+  Notam "1" *-- "0..1" NotamGeometry
+  IcaoApiNotam "1" *-- "0..1" IcaoApiNotamQLine
+  Notam ..> NotamQCode : decodes
+  RawNotam "1" *-- "0..1" RawNotamGeometry
+}
+@enduml

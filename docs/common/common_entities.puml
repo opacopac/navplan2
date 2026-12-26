@@ -1,0 +1,8 @@
+@startuml
+namespace common {
+  class Position2d {
+    +latitude: Latitude
+    +longitude: Longitude
+  }
+}
+@enduml

@@ -3,7 +3,7 @@ namespace webcam {
   class Webcam {
     +name: String
     +url: String
-    +position: Position2d?
+    +position: common.Position2d?
     +airportIcao: String?
   }
 }
