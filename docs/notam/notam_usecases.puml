@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+
+actor "User" as user
+actor "Notam Importer (Batch)" as importer
+
+rectangle "Notam" {
+  usecase "Read Airport Notams" as UC1
+  usecase "Read Position Notams" as UC2
+  usecase "Read Route Notams" as UC3
+  usecase "Import Notams" as UC4
+}
+
+user -- UC1
+user -- UC2
+user -- UC3
+importer -- UC4
+@enduml

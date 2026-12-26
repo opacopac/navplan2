@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+
+actor "User" as user
+
+rectangle "Navplan" {
+  usecase "View Webcams on Map" as UC1
+  usecase "View Airport Webcams" as UC2
+  usecase "Open Webcam URL" as UC3
+}
+
+user -- UC1
+user -- UC2
+user -- UC3
+@enduml
