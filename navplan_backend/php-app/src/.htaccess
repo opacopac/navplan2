@@ -1,0 +1,7 @@
+# Deployed to <webroot>/php. Nothing below this folder may be requested directly:
+# the REST entry points are reached only through the internal rewrites of api/.htaccess,
+# which set BASEPATH (seen here as REDIRECT_BASEPATH). Console, import and legacy scripts,
+# composer.json, vendor/ etc. are therefore not callable from outside.
+RewriteEngine On
+RewriteCond %{ENV:REDIRECT_BASEPATH} ^$
+RewriteRule ^ - [F,L]

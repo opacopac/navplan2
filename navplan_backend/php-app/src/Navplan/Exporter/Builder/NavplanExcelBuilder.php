@@ -469,7 +469,7 @@ class NavplanExcelBuilder {
         // alternate values
         foreach ($this->ckpKeys as $key => $col) {
             $wpText = $this->getWpString($flightroute->alternate, $key);
-            $objPHPExcel->getActiveSheet()->setCellValue($col . "25", $wpText);
+            $objPHPExcel->getActiveSheet()->setCellValueExplicit($col . "25", $wpText, DataType::TYPE_STRING);
         }
 
         // alternate eet-formulas
@@ -490,7 +490,7 @@ class NavplanExcelBuilder {
             $objPHPExcel->getActiveSheet()->getStyle("K" . $i)->applyFromArray($this->styleTextWps);
 
             if (count($commentLines) > $i - 27)
-                $objPHPExcel->getActiveSheet()->setCellValue("A" . $i, $commentLines[$i - 27]);
+                $objPHPExcel->getActiveSheet()->setCellValueExplicit("A" . $i, $commentLines[$i - 27], DataType::TYPE_STRING);
         }
 
         // comment grid

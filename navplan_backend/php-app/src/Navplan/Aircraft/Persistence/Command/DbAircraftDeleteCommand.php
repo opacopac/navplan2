@@ -26,19 +26,11 @@ readonly class DbAircraftDeleteCommand implements IAircraftDeleteCommand
 
     public function delete(int $aircraftId, int $userId): void
     {
-        // delete performance tables
-        $this->distancePerformanceTableDeleteCommand->deleteByAircraft($aircraftId);
-
-        // delete w&b items
-        $this->weightItemDeleteCommand->deleteByAircraft($aircraftId);
-
-        // delete wnb envelopes
-        $this->wnbEnvelopeDeleteCommand->deleteByAircraft($aircraftId);
-
         $t = new DbTableAircraft();
-        $dcb = $this->dbService->getDeleteCommandBuilder();
-        $query = $dcb
-            ->deleteFrom($t)
+
+        // child rows must only be deleted for an aircraft owned by the user
+        $checkQuery = $this->dbService->getQueryBuilder()
+            ->selectAllFrom($t)
             ->where(
                 DbCondMulti::all(
                     DbCondSimple::equals($t->colId(), $aircraftId),
@@ -46,7 +38,35 @@ readonly class DbAircraftDeleteCommand implements IAircraftDeleteCommand
                 )
             )
             ->build();
+        $this->dbService->execSingleResultQuery($checkQuery, false, "aircraft not found");
 
-        $this->dbService->execCUDQuery($query, "error deleting aircraft");
+        $this->dbService->beginTransaction();
+        try {
+            // delete performance tables
+            $this->distancePerformanceTableDeleteCommand->deleteByAircraft($aircraftId);
+
+            // delete w&b items
+            $this->weightItemDeleteCommand->deleteByAircraft($aircraftId);
+
+            // delete wnb envelopes
+            $this->wnbEnvelopeDeleteCommand->deleteByAircraft($aircraftId);
+
+            $dcb = $this->dbService->getDeleteCommandBuilder();
+            $query = $dcb
+                ->deleteFrom($t)
+                ->where(
+                    DbCondMulti::all(
+                        DbCondSimple::equals($t->colId(), $aircraftId),
+                        DbCondSimple::equals($t->colIdUser(), $userId)
+                    )
+                )
+                ->build();
+
+            $this->dbService->execCUDQuery($query, "error deleting aircraft");
+            $this->dbService->commitTransaction();
+        } catch (\Throwable $e) {
+            $this->dbService->rollbackTransaction();
+            throw $e;
+        }
     }
 }

@@ -35,7 +35,7 @@ class NavplanKmlBuilder {
             '<?xml version="1.0" encoding="UTF-8"?>' . "\n" .
             '<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">' . "\n" .
             '	<Document>' . "\n" .
-            '		<name>' . $title . '</name>' . "\n" .
+            '		<name>' . XmlHelper::escape($title) . '</name>' . "\n" .
             '		<Style id="wp_track_style">' . "\n" .
             '			<LineStyle>' . "\n" .
             '				<color>ffff00ff</color>' . "\n" .

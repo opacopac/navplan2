@@ -58,7 +58,7 @@ class NavplanFplBuilder {
             // route
             $this->xml .= '' .
                 '  <route>' . "\n" .
-                '    <route-name>' . $flightroute->title . '</route-name>' . "\n" .
+                '    <route-name>' . XmlHelper::escape($flightroute->title) . '</route-name>' . "\n" .
                 '    <flight-plan-index>1</flight-plan-index>' . "\n"; // TODO: nötig?
 
             for ($i = 0; $i < count($waypoints); $i++)
@@ -106,6 +106,6 @@ class NavplanFplBuilder {
             $normName .= "_";
         }
 
-        return $normName;
+        return XmlHelper::escape($normName);
     }
 }

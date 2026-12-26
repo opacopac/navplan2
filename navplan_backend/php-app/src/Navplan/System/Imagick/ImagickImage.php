@@ -2,8 +2,10 @@
 
 namespace Navplan\System\Imagick;
 
+use finfo;
 use Imagick;
 use ImagickPixel;
+use InvalidArgumentException;
 use Navplan\Common\Domain\Model\Angle;
 use Navplan\System\Domain\Model\Color;
 use Navplan\System\Domain\Model\IImage;
@@ -30,9 +32,26 @@ class ImagickImage implements IImage {
 
 
     public static function loadImg(string $filename) {
-        $im = new Imagick($filename);
+        self::applyResourceLimits();
+
+        // force the coder by content type so that embedded SVG/MVG/PS etc. can never be dispatched
+        $prefix = match ((new finfo(FILEINFO_MIME_TYPE))->file($filename)) {
+            "image/png" => "png:",
+            "image/jpeg" => "jpeg:",
+            default => throw new InvalidArgumentException("unsupported image type"),
+        };
+        $im = new Imagick($prefix . $filename);
 
         return new ImagickImage($im);
+    }
+
+
+    private static function applyResourceLimits(): void {
+        Imagick::setResourceLimit(Imagick::RESOURCETYPE_MEMORY, 512 * 1024 * 1024);
+        Imagick::setResourceLimit(Imagick::RESOURCETYPE_MAP, 1024 * 1024 * 1024);
+        Imagick::setResourceLimit(Imagick::RESOURCETYPE_DISK, 2 * 1024 * 1024 * 1024);
+        Imagick::setResourceLimit(Imagick::RESOURCETYPE_AREA, 200 * 1000 * 1000);
+        Imagick::setResourceLimit(Imagick::RESOURCETYPE_TIME, 60);
     }
 
 
@@ -42,10 +61,12 @@ class ImagickImage implements IImage {
         int $page,
         Angle $rotation
     ): IImage {
+        self::applyResourceLimits();
+
         $im = new Imagick();
         $im->setResolution($resolutionDpi, $resolutionDpi);
         $im->setColorspace(Imagick::COLORSPACE_RGB);
-        $im->readImage($filename . "[" . $page . "]");
+        $im->readImage("pdf:" . $filename . "[" . $page . "]");
         $im->setImageBackgroundColor(new ImagickPixel('white'));
         $im = $im->mergeImageLayers(Imagick::LAYERMETHOD_FLATTEN);
         $im->trimImage(0);

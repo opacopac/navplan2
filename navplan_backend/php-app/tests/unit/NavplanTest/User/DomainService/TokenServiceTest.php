@@ -2,18 +2,21 @@
 
 namespace NavplanTest\User\DomainService;
 
+use Navplan\User\Domain\Model\TokenCredentials;
 use Navplan\User\Domain\Service\TokenService;
-use NavplanTest\MockNavplanDiContainer;
 use PHPUnit\Framework\TestCase;
+use ReallySimpleJWT\Token;
 
 
 class TokenServiceTest extends TestCase {
+    private const SECRET = "Test-Secret!1234abcd";
+    private const ISSUER = "navplan.ch";
+
     private TokenService $tokenService;
 
 
     protected function setUp(): void {
-        $config = new MockNavplanDiContainer();
-        $this->tokenService = $config->getTokenService();
+        $this->tokenService = new TokenService(new TokenCredentials(self::SECRET, self::ISSUER));
     }
 
 
@@ -51,5 +54,38 @@ class TokenServiceTest extends TestCase {
         $this->assertEquals($email, $this->tokenService->getEmailFromToken($token1));
         $this->assertEquals(NULL, $this->tokenService->getEmailFromToken($token2));
         $this->assertEquals(NULL, $this->tokenService->getEmailFromToken($token3));
+    }
+
+
+    public function test_validateToken_rejects_expired_token() {
+        $token = Token::customPayload([
+            TokenService::JWT_USER_ID_KEY => "test@navplan.ch",
+            'exp' => time() - 60,
+            'iss' => self::ISSUER,
+        ], self::SECRET);
+
+        $this->assertFalse($this->tokenService->validateToken($token));
+        $this->assertNull($this->tokenService->getEmailFromToken($token));
+    }
+
+
+    public function test_validateToken_rejects_token_without_exp() {
+        $token = Token::customPayload([
+            TokenService::JWT_USER_ID_KEY => "test@navplan.ch",
+            'iss' => self::ISSUER,
+        ], self::SECRET);
+
+        $this->assertFalse($this->tokenService->validateToken($token));
+    }
+
+
+    public function test_validateToken_rejects_wrong_issuer() {
+        $token = Token::customPayload([
+            TokenService::JWT_USER_ID_KEY => "test@navplan.ch",
+            'exp' => time() + 3600,
+            'iss' => "evil.example",
+        ], self::SECRET);
+
+        $this->assertFalse($this->tokenService->validateToken($token));
     }
 }

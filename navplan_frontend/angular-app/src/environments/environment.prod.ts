@@ -4,6 +4,7 @@ export const environment = {
     production: true,
     mapOversizeFactor: 1.3,
     iconBaseUrl: './assets/icon/',
+    apiBaseUrl: WEBSITE_BASE_URL + 'api/',
     aircraftApiBaseUrl: WEBSITE_BASE_URL + 'api/aircrafts',
     aircraftTypeDesignatorApiBaseUrl: WEBSITE_BASE_URL + 'api/aircrafts/typedesignators',
     airportApiBaseUrl: WEBSITE_BASE_URL + 'api/aerodromes',

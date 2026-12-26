@@ -27,7 +27,7 @@ class ResetPwUcTest extends TestCase {
     public function test_resetPw_success_resultcode_is_0_and_token_is_valid_for_email() {
         $email = "test@navplan.ch";
         $password = "123456";
-        $token = $this->tokenService->createToken($email, FALSE);
+        $token = $this->tokenService->createToken($email, FALSE, TokenService::PURPOSE_RESET_PW);
         $this->userRepoMock->checkEmailExistsResult = TRUE;
         $request = new ResetPwRequest($token, $password, FALSE);
 
@@ -44,7 +44,7 @@ class ResetPwUcTest extends TestCase {
     public function test_resetPw_email_not_found_resultcode_is_n2() {
         $email = "test@navplan.ch";
         $password = "123456";
-        $token = $this->tokenService->createToken($email, FALSE);
+        $token = $this->tokenService->createToken($email, FALSE, TokenService::PURPOSE_RESET_PW);
         $this->userRepoMock->checkEmailExistsResult = FALSE;
         $request = new ResetPwRequest($token, $password, FALSE);
 
@@ -53,6 +53,18 @@ class ResetPwUcTest extends TestCase {
         $repoArgs = $this->userRepoMock->checkEmailExistArgs;
         $this->assertEquals($response->code, -2);
         $this->assertEquals($email, $repoArgs[0]);
+    }
+
+
+    public function test_resetPw_session_token_is_rejected() {
+        $token = $this->tokenService->createToken("test@navplan.ch", TRUE);
+        $this->userRepoMock->checkEmailExistsResult = TRUE;
+        $request = new ResetPwRequest($token, "123456", FALSE);
+
+        $response = $this->resetPwUc->resetPassword($request);
+
+        $this->assertEquals(-2, $response->code);
+        $this->assertEquals(NULL, $this->userRepoMock->checkEmailExistArgs);
     }
 
 

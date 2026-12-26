@@ -1,0 +1,12 @@
+# generated export files must never be rendered or executed by the browser/server
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Disposition "attachment"
+    Header set Content-Security-Policy "default-src 'none'; sandbox"
+</IfModule>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+RemoveHandler .php .phtml .php5 .php7

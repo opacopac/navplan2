@@ -20,7 +20,7 @@ interface IAirportChartService
      */
     function readByAdIcao(string $adIcao, ?string $token): array;
 
-    function uploadAdChart(UploadedFileInfo $fileInfo, PdfParameters $pdfParameters): UploadedChartInfo;
+    function uploadAdChart(UploadedFileInfo $fileInfo, ?PdfParameters $pdfParameters, string $token): UploadedChartInfo;
 
     function reprojectAndSaveAdChart(string $adIcao, ChartSaveParameters $saveParams, string $token): AirportChart;
 
