@@ -55,9 +55,12 @@ class IcaoApiNotam
     }
 
 
-    public static function fromJson(string $json): IcaoApiNotam
+    public static function fromJson(string $json): ?IcaoApiNotam
     {
         $content = json_decode($json, true, JSON_NUMERIC_CHECK);
+        if ($content === null) {
+            return null;
+        }
 
         return new IcaoApiNotam(
             StringNumberHelper::parseStringOrError($content, self::KEY_ID),

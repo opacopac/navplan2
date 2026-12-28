@@ -78,6 +78,10 @@ class NotamGeometryParser implements INotamGeometryParser
             $this->logger->info("parse geometry from notam texts...");
             foreach ($notamChunk as &$notam) {
                 $icaoApiNotam = IcaoApiNotam::fromJson($notam->notam);
+                if ($icaoApiNotam === null) {
+                    $this->logger->error("failed to parse notam json: " . substr($notam->notam, 0, 100));
+                    continue;
+                }
 
                 $notam->geometry = $icaoApiNotam->isICAO
                     ? $this->parseIcaoNotamGeometry($icaoApiNotam)
