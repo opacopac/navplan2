@@ -52,7 +52,7 @@ The batch job is started (manually or by a scheduler). The two steps run as sepa
 - Notam geometry is only reduced in accuracy / simplified for display; the original text is kept in the raw NOTAM.
 
 ## Related Entities
-`RawNotam`, `RawNotamGeometry`, `RawNotamExtent`, `IcaoApiNotam`, `IcaoApiNotamQLine` (see `notam_entities.puml`).
+`RawNotam`, `RawNotamGeometry`, `RawNotamExtent`, `IcaoApiNotam`, `IcaoApiNotamQLine` (see `notam_import_entities.puml`).
 
 ## Notes / Known Limitations
 - The FAA importer (`FaaApiNotam`, `FaaToIcaoNotamConverter`) converts FAA NOTAMs into the ICAO format, but no download step for FAA data exists yet.

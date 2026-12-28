@@ -1,0 +1,36 @@
+@startuml
+namespace notam_domain {
+  class Notam {
+    +id: int
+    +stateCode: String
+    +stateName: String
+    +notamId: String
+    +entity: String?
+    +status: String?
+    +qcode: String?
+    +area: String?
+    +subarea: String?
+    +condition: String?
+    +subject: String?
+    +modifier: String?
+    +message: String?
+    +startdate: String
+    +enddate: String
+    +all: String
+    +locationIcao: String
+    +locationName: String
+    +isIcaoFormat: bool
+    +created: String
+    +key: String
+    +type: String
+    +isAreaNotam(): bool
+  }
+  class NotamGeometry {
+    +shape: common.IGeometry2d
+    +bottomAltitude: common.Altitude?
+    +topAltitude: common.Altitude?
+  }
+
+  Notam "1" --> "0..1" NotamGeometry
+}
+@enduml

@@ -20,7 +20,7 @@ The user requests the NOTAMs for a flight route. Note: the backend endpoint exis
 4. It builds a search box around each route segment (consecutive waypoint pair) with the maximum distance; for a single waypoint, one box around the point.
 5. It selects all NOTAMs whose validity overlaps the interval and whose geometry extent intersects at least one of the boxes. The airport / FIR name and the geometry are added; results are ordered by start date, newest first.
 6. Checklist NOTAMs (Q-code `KKKK`) are removed from the result.
-7. The backend returns the list of NOTAMs (see `Notam` in `notam_entities.puml`).
+7. The backend returns the list of NOTAMs (see `Notam` in `notam_domain_entities.puml`).
 
 ## Alternative Flows / Error Handling
 - **Route without waypoints**: an empty list is returned.
@@ -39,7 +39,7 @@ None (read-only).
 - NOTAMs are sorted by start date, newest first.
 
 ## Related Entities
-`Notam`, `NotamGeometry` (see `notam_entities.puml`).
+`Notam`, `NotamGeometry` (see `notam_domain_entities.puml`).
 
 ## Implementation References
 - Backend: `Notam/Rest/Service/NotamController` (POST), `Notam/Rest/Converter/RestNotamByRouteRequestConverter`, `Notam/Domain/Service/NotamService::searchByRoute`, `Notam/Persistence/Query/DbNotamSearchByRouteQuery`.

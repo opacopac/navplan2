@@ -17,7 +17,7 @@ The user clicks a position on the flight map that is not an airport; the popup l
 2. The backend validates the parameters (`longitude`, `latitude` and `tsinterval` are mandatory).
 3. The backend selects all NOTAMs whose validity overlaps the interval (`startdate <= interval end` and `enddate >= interval start`) and whose geometry extent intersects the position. Only the full-resolution geometry rows are considered (zoom max 255 or none). The airport / FIR name is added, results are ordered by start date, newest first.
 4. Checklist NOTAMs (Q-code `KKKK`) are removed from the result.
-5. The backend returns the list of NOTAMs (see `Notam` in `notam_entities.puml`).
+5. The backend returns the list of NOTAMs (see `Notam` in `notam_domain_entities.puml`).
 6. The frontend shows the NOTAMs in the map popup.
 
 ## Alternative Flows / Error Handling
@@ -35,7 +35,7 @@ None (read-only).
 - NOTAMs are sorted by start date, newest first.
 
 ## Related Entities
-`Notam`, `NotamGeometry` (see `notam_entities.puml`).
+`Notam`, `NotamGeometry` (see `notam_domain_entities.puml`).
 
 ## Implementation References
 - Backend: `Notam/Rest/Service/NotamController`, `Notam/Domain/Service/NotamService::searchByPosition`, `Notam/Persistence/Query/DbNotamSearchByPositionQuery`.

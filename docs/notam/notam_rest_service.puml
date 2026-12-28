@@ -1,0 +1,49 @@
+@startuml
+title Notam REST service (backend)
+
+!include notam_domain_entities.puml
+
+namespace notam_service {
+  class NotamController {
+    +processRequest()
+  }
+
+  class NotamIcaoRequest {
+    GET: icao, tsinterval
+    --
+    +airportIcao: String
+    +interval: common.TimestampInterval
+  }
+  class NotamPositionRequest {
+    GET: longitude, latitude, tsinterval
+    --
+    +position: common.Position2d
+    +interval: common.TimestampInterval
+  }
+  class NotamExtentRequest {
+    GET: minlon, minlat, maxlon, maxlat, zoom, tsinterval
+    --
+    +extent: common.Extent2d
+    +zoom: int
+    +interval: common.TimestampInterval
+  }
+  class NotamRouteRequest {
+    POST: flightroute, maxdist, tsinterval
+    --
+    +flightroute: flightroute.Flightroute
+    +maxDistFromRoute: common.Length
+    +interval: common.TimestampInterval
+  }
+
+  class NotamResponse {
+  }
+}
+
+notam_service.NotamController ..> notam_service.NotamIcaoRequest : by icao
+notam_service.NotamController ..> notam_service.NotamPositionRequest : by position
+notam_service.NotamController ..> notam_service.NotamExtentRequest : by extent
+notam_service.NotamController ..> notam_service.NotamRouteRequest : by flightroute
+notam_service.NotamController ..> notam_service.NotamResponse : returns
+
+notam_service.NotamResponse "1" --> "0..*" notam_domain.Notam
+@enduml

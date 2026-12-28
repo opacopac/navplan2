@@ -17,7 +17,7 @@ The user clicks an airport on the flight map; the popup loads the NOTAMs of the 
 2. The backend validates the parameters (`icao` and `tsinterval` are mandatory).
 3. The backend selects all NOTAMs with the given location ICAO whose validity overlaps the interval (`startdate <= interval end` and `enddate >= interval start`), ordered by start date, newest first. The airport / FIR name is added from the airport and FIR tables.
 4. Checklist NOTAMs (Q-code `KKKK`) are removed from the result.
-5. The backend returns the list of NOTAMs (see `Notam` in `notam_entities.puml`).
+5. The backend returns the list of NOTAMs (see `Notam` in `notam_domain_entities.puml`).
 6. The frontend shows the NOTAMs in the airport popup.
 
 ## Alternative Flows / Error Handling
@@ -35,7 +35,7 @@ None (read-only).
 - NOTAMs are sorted by start date, newest first.
 
 ## Related Entities
-`Notam`, `NotamQCode` (see `notam_entities.puml`).
+`Notam`, `NotamQCode` (see `notam_domain_entities.puml`).
 
 ## Implementation References
 - Backend: `Notam/Rest/Service/NotamController`, `Notam/Domain/Service/NotamService::searchByIcao`, `Notam/Persistence/Query/DbNotamSearchByIcaoQuery`.

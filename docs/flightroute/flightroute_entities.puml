@@ -1,0 +1,56 @@
+@startuml
+namespace flightroute {
+  class Flightroute {
+    +id: int?
+    +title: String
+    +aircraftSpeed: Speed
+    +aircraftConsumption: Consumption
+    +extraFuelMin: int
+    +cruiseAltitude: common.Length?
+    +comments: String?
+    +shareId: String?
+    +hash: String?
+    +waypoinList: Waypoint[]
+    +alternate: Waypoint?
+    +getWaypointsInclAlternate(): Waypoint[]
+  }
+  class Waypoint {
+    +type: String
+    +frequency: String
+    +callsign: String
+    +checkpoint: String
+    +mtText: String
+    +distText: String
+    +eetText: String
+    +remark: String
+    +suppInfo: String?
+    +position: common.Position2d
+    +airportIcao: String?
+    +isAlternate: bool
+  }
+  class WaypointAltitude {
+    +altitude: common.Altitude?
+    +isMinAlt: bool
+    +isMaxAlt: bool
+    +isAltAtLegStart: bool
+  }
+  class FuelCalc {
+    +tripTime: Time?
+    +alternateTime: Time?
+    +reserveTime: Time?
+    +minimumTime: Time?
+    +extraTime: Time?
+    +blockTime: Time?
+    +tripVolume: Volume?
+    +alternateVolume: Volume?
+    +reserveVolume: Volume?
+    +minimumVolume: Volume?
+    +extraVolume: Volume?
+    +blockVolume: Volume?
+  }
+
+  Flightroute "1" *-- "0..*" Waypoint : waypoinList
+  Flightroute "1" *-- "0..1" Waypoint : alternate
+  Waypoint "1" *-- "0..1" WaypointAltitude
+}
+@enduml
