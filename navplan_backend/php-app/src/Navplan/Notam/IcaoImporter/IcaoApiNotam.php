@@ -57,32 +57,32 @@ class IcaoApiNotam
 
     public static function fromJson(string $json): ?IcaoApiNotam
     {
-        $content = json_decode($json, true, JSON_NUMERIC_CHECK);
+        $content = json_decode($json, true);
         if ($content === null) {
             return null;
         }
 
         return new IcaoApiNotam(
             StringNumberHelper::parseStringOrError($content, self::KEY_ID),
-            $content[self::KEY_ENTITY],
-            $content[self::KEY_STATUS],
-            $content[self::KEY_QCODE],
-            $content[self::KEY_AREA],
-            $content[self::KEY_SUBAREA],
-            $content[self::KEY_CONDITION],
-            $content[self::KEY_SUBJECT],
-            $content[self::KEY_MODIFIER],
-            $content[self::KEY_MESSAGE],
-            $content[self::KEY_STARTDATE],
-            $content[self::KEY_ENDDATE],
-            $content[self::KEY_ALL],
-            $content[self::KEY_LOCATION],
+            StringNumberHelper::parseStringOrNull($content, self::KEY_ENTITY),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_STATUS),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_QCODE),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_AREA),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_SUBAREA),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_CONDITION),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_SUBJECT),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_MODIFIER),
+            StringNumberHelper::parseStringOrNull($content, self::KEY_MESSAGE),
+            StringNumberHelper::parseStringOrError($content, self::KEY_STARTDATE),
+            StringNumberHelper::parseStringOrError($content, self::KEY_ENDDATE),
+            StringNumberHelper::parseStringOrError($content, self::KEY_ALL),
+            StringNumberHelper::parseStringOrError($content, self::KEY_LOCATION),
             StringNumberHelper::parseBoolOrFalse($content, self::KEY_IS_ICAO),
-            $content[self::KEY_CREATED],
-            $content[self::KEY_KEY],
-            $content[self::KEY_TYPE],
-            $content[self::KEY_STATE_CODE],
-            $content[self::KEY_STATE_NAME],
+            StringNumberHelper::parseStringOrError($content, self::KEY_CREATED),
+            StringNumberHelper::parseStringOrError($content, self::KEY_KEY),
+            StringNumberHelper::parseStringOrError($content, self::KEY_TYPE),
+            StringNumberHelper::parseStringOrError($content, self::KEY_STATE_CODE),
+            StringNumberHelper::parseStringOrError($content, self::KEY_STATE_NAME),
             self::tryParseQlineFromFullNotamText($content[self::KEY_ALL])
         );
     }
