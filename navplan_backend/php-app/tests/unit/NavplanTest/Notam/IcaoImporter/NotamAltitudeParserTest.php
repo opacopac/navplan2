@@ -120,7 +120,7 @@ class NotamAltitudeParserTest extends TestCase
     private function createIcaoApiNotam(string $notamText, ?IcaoApiNotamQLine $qLine): IcaoApiNotam
     {
         return new IcaoApiNotam(
-            1,
+            "1",
             "QW",
             "UL",
             "QWULW",

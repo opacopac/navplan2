@@ -27,11 +27,10 @@ class IcaoApiNotam
     private const string KEY_TYPE = "type";
     private const string KEY_STATE_CODE = "StateCode";
     private const string KEY_STATE_NAME = "StateName";
-    private const string NOTAM_NEW_LINE = "\n";
 
 
     public function __construct(
-        public int $id,            // ID of the NOTAM
+        public string $id,            // ID of the NOTAM
         public ?string $entity,    // First 2 letters of the Q-code, if available
         public ?string $status,    // Last 2 letters of the Q-code, if available
         public ?string $qcode,     // Q-code of the NOTAM, if available
@@ -61,7 +60,7 @@ class IcaoApiNotam
         $content = json_decode($json, true, JSON_NUMERIC_CHECK);
 
         return new IcaoApiNotam(
-            StringNumberHelper::parseIntOrError($content, self::KEY_ID),
+            StringNumberHelper::parseStringOrError($content, self::KEY_ID),
             $content[self::KEY_ENTITY],
             $content[self::KEY_STATUS],
             $content[self::KEY_QCODE],
@@ -93,9 +92,10 @@ class IcaoApiNotam
 
 
     private static function tryParseQlineFromFullNotamText(string $notamText): ?IcaoApiNotamQLine {
-        $lines = explode(self::NOTAM_NEW_LINE, $notamText);
+        $lines = preg_split('/\r\n|\r|\n/', $notamText);
 
         foreach ($lines as $line) {
+            $line = ltrim($line);
             if (str_starts_with($line, IcaoApiNotamQLine::Q_LINE_PREFIX)) {
                 $qLineText = trim(substr($line, strlen(IcaoApiNotamQLine::Q_LINE_PREFIX)));
                 return IcaoApiNotamQLine::tryParse($qLineText);
