@@ -37,6 +37,10 @@ class NotamAirspaceParser implements INotamAirspaceParser
         $queryParts = [];
         foreach ($notamList as $index => $notam) {
             $icaoApiNotam = IcaoApiNotam::fromJson($notam->notam);
+            if ($icaoApiNotam == null) {
+                $this->logger->debug("notam #" . $index . " could not be parsed as ICAO NOTAM");
+                continue;
+            }
             $notamType = $icaoApiNotam->getQcodeType();
 
             if ($notamType != null && array_key_exists($notamType, $typeCatDict) && $notam->dbExtent) {
@@ -72,6 +76,10 @@ class NotamAirspaceParser implements INotamAirspaceParser
             $index = intval($rs["notamindex"]);
             $notam = &$notamList[$index];
             $icaoApiNotam = IcaoApiNotam::fromJson($notam->notam);
+            if ($icaoApiNotam == null) {
+                $this->logger->debug("notam #" . $index . " could not be parsed as ICAO NOTAM");
+                continue;
+            }
 
             if ($this->isAreaNameMatch($rs["name"], $icaoApiNotam->message)) {
                 $top = $notam->geometry?->top ?? NULL;

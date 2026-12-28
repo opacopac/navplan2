@@ -36,6 +36,8 @@ class IcaoApiNotamTest extends TestCase
     {
         $result = IcaoApiNotam::fromJson(self::JSON);
 
+        $this->assertNotNull($result);
+
         $this->assertEquals("B2096/26", $result->id);
         $this->assertEquals("QM", $result->entity);
         $this->assertEquals("XL", $result->status);
