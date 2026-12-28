@@ -4,9 +4,9 @@ left to right direction
 actor "User" as user
 
 rectangle "Navplan" {
-  usecase "View Webcams on Map" as UC1
-  usecase "View Airport Webcams" as UC2
-  usecase "Open Webcam URL" as UC3
+  usecase "UC-WEC-001 View Webcams on Map" as UC1
+  usecase "UC-WEC-002 View Airport Webcams" as UC2
+  usecase "UC-WEC-003 Open Webcam URL" as UC3
 }
 
 user -- UC1

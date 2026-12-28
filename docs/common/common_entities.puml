@@ -4,23 +4,27 @@ namespace common {
     +longitude: float
     +latitude: float
   }
+
   class Extent2d {
   }
+  Extent2d --> "1 minPos" Position2d
+  Extent2d --> "1 maxPos" Position2d
+
   class Length {
     +value: float
     +unit: LengthUnit
   }
+
   class Timestamp {
     -valueMs: int
     +{static} fromMs(valueMs): Timestamp
     +{static} fromS(valueS): Timestamp
     +toMs(): int
     +toS(): int
-  }  class TimestampInterval {
   }
 
-  Extent2d --> "1 minPos" Position2d
-  Extent2d --> "1 maxPos" Position2d
+  class TimestampInterval {
+  }
   TimestampInterval --> "1 start" Timestamp
   TimestampInterval --> "1 end" Timestamp
 }

@@ -1,0 +1,20 @@
+@startuml
+title Webcam REST service (backend)
+
+!include webcam_entities.puml
+
+namespace webcam_service {
+  class WebcamController {
+    +processRequest()
+  }
+
+  class WebcamExtentRequest {
+    GET: minlon, minlat, maxlon, maxlat
+    --
+    +extent: common.Extent2d
+  }
+}
+
+webcam_service.WebcamController ..> webcam_service.WebcamExtentRequest : by extent
+webcam_service.WebcamController ..> webcam.Webcam : returns 0..*
+@enduml

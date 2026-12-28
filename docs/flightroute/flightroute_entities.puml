@@ -10,10 +10,11 @@ namespace flightroute {
     +comments: String?
     +shareId: String?
     +hash: String?
-    +waypoinList: Waypoint[]
-    +alternate: Waypoint?
     +getWaypointsInclAlternate(): Waypoint[]
   }
+  Flightroute --> "0..* waypointList" Waypoint
+  Flightroute --> "0..1 alternate" Waypoint
+
   class Waypoint {
     +type: String
     +frequency: String
@@ -28,29 +29,28 @@ namespace flightroute {
     +airportIcao: String?
     +isAlternate: bool
   }
+  Waypoint --> "0..1 altitude" WaypointAltitude
+
   class WaypointAltitude {
     +altitude: common.Altitude?
     +isMinAlt: bool
     +isMaxAlt: bool
     +isAltAtLegStart: bool
   }
-  class FuelCalc {
-    +tripTime: Time?
-    +alternateTime: Time?
-    +reserveTime: Time?
-    +minimumTime: Time?
-    +extraTime: Time?
-    +blockTime: Time?
-    +tripVolume: Volume?
-    +alternateVolume: Volume?
-    +reserveVolume: Volume?
-    +minimumVolume: Volume?
-    +extraVolume: Volume?
-    +blockVolume: Volume?
-  }
 
-  Flightroute "1" *-- "0..*" Waypoint : waypoinList
-  Flightroute "1" *-- "0..1" Waypoint : alternate
-  Waypoint "1" *-- "0..1" WaypointAltitude
+  class FuelCalc {
+    +tripTime: common.Time?
+    +alternateTime: common.Time?
+    +reserveTime: common.Time?
+    +minimumTime: common.Time?
+    +extraTime: common.Time?
+    +blockTime: common.Time?
+    +tripVolume: common.Volume?
+    +alternateVolume: common.Volume?
+    +reserveVolume: common.Volume?
+    +minimumVolume: common.Volume?
+    +extraVolume: common.Volume?
+    +blockVolume: common.Volume?
+  }
 }
 @enduml
