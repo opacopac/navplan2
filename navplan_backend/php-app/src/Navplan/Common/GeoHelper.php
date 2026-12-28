@@ -66,11 +66,12 @@ class GeoHelper
     }
 
 
-    public static function simplifyPolygon2(Ring2d $polygon, float $epsilon): Ring2d
+    public static function simplifyPolygon2(Ring2d $ring2d, float $epsilon): Ring2d
     {
-        $polygonPoints = $polygon->toArray();
+        $polygonPoints = $ring2d->toArray();
         $simplifiedPoints = self::simplifyPolygon($polygonPoints, $epsilon);
-        return new Ring2d($simplifiedPoints);
+
+        return Ring2d::fromArray($simplifiedPoints);
     }
 
 
