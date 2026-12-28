@@ -209,4 +209,47 @@ class DbHelperTest extends DbTestCase
         // then
         $this->assertEquals("ST_PolyFromText('POLYGON((7.5 47.5,8 48,8.5 48.5,7.5 47.5))')", $result);
     }
+
+
+    public function test_getDbMultiPolygonString_with_ring2d_list()
+    {
+        // given
+        $ring1 = new Ring2d([
+            new Position2d(7.5, 47.5),
+            new Position2d(8.0, 48.0),
+            new Position2d(8.5, 48.5),
+            new Position2d(7.5, 47.5) // closed
+        ]);
+        $ring2 = new Ring2d([
+            new Position2d(9.0, 46.0),
+            new Position2d(9.5, 46.5),
+            new Position2d(10.0, 46.0) // unclosed
+        ]);
+
+        // when
+        $result = DbHelper::getDbMultiPolygonString([$ring1, $ring2]);
+
+        // then
+        $this->assertEquals(
+            "ST_GeomFromText('MULTIPOLYGON(((7.5 47.5,8 48,8.5 48.5,7.5 47.5)),((9 46,9.5 46.5,10 46,9 46)))')",
+            $result
+        );
+    }
+
+
+    public function test_getDbMultiPolygonString_without_st_function()
+    {
+        // given
+        $ring = new Ring2d([
+            new Position2d(7.5, 47.5),
+            new Position2d(8.0, 48.0),
+            new Position2d(8.5, 48.5)
+        ]);
+
+        // when
+        $result = DbHelper::getDbMultiPolygonString([$ring], false);
+
+        // then
+        $this->assertEquals("MULTIPOLYGON(((7.5 47.5,8 48,8.5 48.5,7.5 47.5)))", $result);
+    }
 }

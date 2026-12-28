@@ -97,6 +97,7 @@ class DbHelper
 
     /**
      * @param Ring2d|Extent2d|array{0: float, 1: float}[] $poly
+     * @param bool $wrapStFunct
      * @return string
      */
     public static function getDbPolygonString(Ring2d|Extent2d|array $poly, bool $wrapStFunct = true): string
@@ -126,12 +127,17 @@ class DbHelper
     }
 
 
-    public static function getDbMultiPolygonString(array $polygonList, bool $wrapStFunct = true): string
+    /**
+     * @param Ring2d[] $ring2dList
+     * @param bool $wrapStFunct
+     * @return string
+     */
+    public static function getDbMultiPolygonString(array $ring2dList, bool $wrapStFunct = true): string
     {
         $polyStrings = [];
-        foreach ($polygonList as $polygon) {
+        foreach ($ring2dList as $ring2d) {
             $lonLatStrings = [];
-            foreach ($polygon as $lonLat)
+            foreach ($ring2d->toArray() as $lonLat)
                 $lonLatStrings[] = join(" ", $lonLat);
 
             if ($lonLatStrings[0] != $lonLatStrings[count($lonLatStrings) - 1]) // close polygon if necessary
