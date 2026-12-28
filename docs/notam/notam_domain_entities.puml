@@ -1,5 +1,5 @@
 @startuml
-namespace notam_domain {
+namespace notam {
   class Notam {
     +id: int
     +stateCode: String

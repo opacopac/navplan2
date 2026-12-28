@@ -9,8 +9,6 @@ namespace webcam_service {
   }
 
   class WebcamExtentRequest {
-    GET: minlon, minlat, maxlon, maxlat
-    --
     +extent: common.Extent2d
   }
 }
