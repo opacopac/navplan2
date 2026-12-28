@@ -30,12 +30,6 @@ namespace notam {
     +bottomAltitude: common.Altitude?
     +topAltitude: common.Altitude?
   }
-  class NotamQCode {
-    +{static} getAreaText(qCode): String
-    +{static} getSubAreaText(qCode): String
-    +{static} getSubjectText(qCode): String
-    +{static} getStatusText(qCode): String
-  }
   class RawNotam {
     +id: int
     +notamId: String
@@ -43,6 +37,10 @@ namespace notam {
     +type: String
     +icao: String
     +notam: String
+    +dbExtent: String?
+    +airspaceGeometry: array?
+    +polyzoomlevels: array?
+    +multipolyzoomlevels: array?
   }
   class RawNotamGeometry {
     +circle: common.Circle2d?
@@ -58,7 +56,7 @@ namespace notam {
   }
 
   class IcaoApiNotam {
-    +id: int
+    +id: String
     +entity: String?
     +status: String?
     +qcode: String?
@@ -78,6 +76,7 @@ namespace notam {
     +type: String
     +stateCode: String
     +stateName: String
+    +{static} fromJson(json): IcaoApiNotam?
     +getQcodeType(): String?
   }
   class IcaoApiNotamQLine {
@@ -90,6 +89,7 @@ namespace notam {
     +upperLimit: common.Altitude
     +coordinates: common.Position2d
     +radius: common.Length
+    +{static} tryParse(qLineText): IcaoApiNotamQLine?
     +getCircle(): common.Circle2d
   }
   class FaaApiNotam {
@@ -110,9 +110,8 @@ namespace notam {
     +getIdentifier(): String
   }
 
-  Notam "1" *-- "0..1" NotamGeometry
-  IcaoApiNotam "1" *-- "0..1" IcaoApiNotamQLine
-  Notam ..> NotamQCode : decodes
-  RawNotam "1" *-- "0..1" RawNotamGeometry
+  Notam "1" --> "0..1" NotamGeometry
+  IcaoApiNotam "1" --> "0..1" IcaoApiNotamQLine
+  RawNotam "1" --> "0..1" RawNotamGeometry
 }
 @enduml
